@@ -1,24 +1,41 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+
+// Pages
+import Home from "./pages/Home";
+import ListPage from "./pages/ListPage";
+import DetailPage from "./pages/DetailPage";
+import BookingForm from "./pages/BookingForm"; // ✅ only once import
+
+// Components
+import Header from "./components/Header";
+import Banner from "./components/Banner"; // ✅ Banner import
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Header />
+      <Routes>
+        {/* Home Page */}
+        <Route
+          path="/"
+          element={
+            <>
+              <Banner />   {/* Banner only on Home page */}
+              <Home />
+            </>
+          }
+        />
+
+        {/* Product List Page */}
+        <Route path="/list/:category" element={<ListPage />} />
+
+        {/* Product Detail Page */}
+        <Route path="/product/:id" element={<DetailPage />} />
+
+        {/* Booking Page */}
+        <Route path="/booking/:id" element={<BookingForm />} />
+      </Routes>
+    </Router>
   );
 }
 
